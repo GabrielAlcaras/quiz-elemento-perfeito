@@ -1,0 +1,916 @@
+<!--
+=============================================================================
+LICENÇA E DIREITOS AUTORAIS: DOMÍNIO PÚBLICO (CC0 1.0 Universal)
+O autor dedicou esta obra ao Domínio Público renunciando a todos os seus
+direitos sob a lei de direitos autorais em todo o mundo. Você pode copiar,
+modificar, distribuir e utilizar este software para fins educacionais ou
+comerciais, sem necessidade de pedir permissão.
+=============================================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz do Elemento Perfeito - Jogo de Química</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações suaves para transição entre telas e feedback */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Cabeçalho Fixo Superior -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Marca / Logo clicável para voltar ao menu -->
+            <button onclick="navigateTo('menu')" class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 text-white flex flex-col items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <span class="text-[9px] font-bold leading-none opacity-80">118</span>
+                    <span class="text-base font-extrabold leading-tight">Qp</span>
+                </div>
+                <div>
+                    <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Quiz do Elemento Perfeito</span>
+                    <span class="text-xs text-slate-500 font-medium hidden sm:inline">Tabela Periódica • Ensino Médio</span>
+                </div>
+            </button>
+
+            <!-- Botão Voltar ao Menu (visível nas telas secundárias) -->
+            <button id="btn-header-menu" onclick="navigateTo('menu')" class="hidden px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 transition-colors cursor-pointer">
+                ← Voltar ao Menu
+            </button>
+        </div>
+    </header>
+
+    <!-- Área Principal Centralizada -->
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-2xl">
+
+            <!-- ========================================== -->
+            <!-- 1. TELA DO MENU PRINCIPAL                  -->
+            <!-- ========================================== -->
+            <section id="screen-menu" class="animate-fade-in">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 sm:p-10 text-center">
+                    <!-- Elemento Químico Decorativo -->
+                    <div class="inline-flex flex-col items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md mb-6 border-2 border-sky-300/40">
+                        <span class="text-xs font-bold self-start pl-2.5 opacity-90">6</span>
+                        <span class="text-3xl font-extrabold tracking-tight leading-none my-0.5">Qu</span>
+                        <span class="text-[10px] font-medium opacity-90">Química</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                        Quiz do Elemento Perfeito
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-8 leading-relaxed">
+                        Teste seus conhecimentos sobre símbolos, famílias, períodos e propriedades da Tabela Periódica em um desafio interativo com 50 questões!
+                    </p>
+
+                    <!-- Botões Principais do Menu -->
+                    <div class="flex flex-col gap-3.5 max-w-xs mx-auto">
+                        <button onclick="startGame()" class="w-full py-4 px-6 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-lg shadow-md shadow-sky-600/20 transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                            </svg>
+                            Jogar
+                        </button>
+
+                        <button onclick="navigateTo('rules')" class="w-full py-3.5 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2 border border-slate-200 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Regras
+                        </button>
+
+                        <button onclick="navigateTo('about')" class="w-full py-3.5 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2 border border-slate-200 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Sobre
+                        </button>
+                    </div>
+
+                    <!-- Selo / Aviso de Domínio Público na Tela Inicial -->
+                    <div class="mt-8 pt-6 border-t border-slate-100 max-w-md mx-auto">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Domínio Público (CC0) • Uso Educacional Livre
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Material aberto e gratuito para estudantes e professores. Pode ser compartilhado, adaptado e utilizado livremente em sala de aula.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 2. TELA DO JOGO (QUIZ)                     -->
+            <!-- ========================================== -->
+            <section id="screen-game" class="hidden animate-fade-in">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-5 sm:p-8">
+                    
+                    <!-- Barra de Status: Progresso e Pontuação -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="question-counter" class="text-sm font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">
+                                Pergunta 1 de 50
+                            </span>
+                            <span id="question-category" class="text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg">
+                                Símbolos
+                            </span>
+                        </div>
+                        <div class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg">
+                            Pontos: <span id="score-display">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progresso Visual -->
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+                        <div id="progress-bar" class="h-full bg-sky-600 transition-all duration-300 rounded-full" style="width: 2%;"></div>
+                    </div>
+
+                    <!-- Enunciado da Pergunta -->
+                    <div class="mb-6">
+                        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            Carregando pergunta...
+                        </h2>
+                    </div>
+
+                    <!-- Lista de 4 Alternativas -->
+                    <div id="options-container" class="flex flex-col gap-3">
+                        <!-- Botões gerados dinamicamente via JavaScript -->
+                    </div>
+
+                    <!-- Caixa de Feedback Imediato (Explicação) -->
+                    <div id="feedback-box" class="hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed animate-fade-in">
+                        <p id="feedback-title" class="font-bold mb-1"></p>
+                        <p id="feedback-explanation" class="opacity-90"></p>
+                    </div>
+
+                    <!-- Botão Próxima Pergunta -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="btn-next" onclick="nextQuestion()" class="hidden w-full sm:w-auto py-3.5 px-7 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-sm cursor-pointer">
+                            Próxima Pergunta →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 3. TELA DE RESULTADO FINAL                 -->
+            <!-- ========================================== -->
+            <section id="screen-result" class="hidden animate-fade-in">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 sm:p-10 text-center">
+                    <div id="result-badge" class="w-20 h-20 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mx-auto mb-5 text-3xl font-extrabold">
+                        🏆
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                        Desafio Concluído!
+                    </h2>
+                    <p id="result-message" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-6">
+                        Confira seu desempenho final nas 50 questões sobre a Tabela Periódica.
+                    </p>
+
+                    <!-- Cards de Resumo de Pontuação -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase">Acertos</span>
+                            <span id="final-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase">Erros</span>
+                            <span id="final-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-600">0</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase">Aproveit.</span>
+                            <span id="final-percent" class="text-xl sm:text-2xl font-extrabold text-sky-600">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+                        <button onclick="startGame()" class="flex-1 py-3.5 px-6 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-md shadow-sky-600/20 transition-all cursor-pointer">
+                            Jogar Novamente
+                        </button>
+                        <button onclick="navigateTo('menu')" class="flex-1 py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-base border border-slate-200 transition-all cursor-pointer">
+                            Menu Principal
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 4. TELA DE REGRAS                          -->
+            <!-- ========================================== -->
+            <section id="screen-rules" class="hidden animate-fade-in">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Regras e Como Jogar</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Entenda a dinâmica do Quiz do Elemento Perfeito</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-slate-900 mb-1">1. Estrutura do Desafio</h3>
+                            <p>O jogo possui um banco completo com <strong>50 perguntas objetivas</strong> voltadas ao conteúdo de Química do Ensino Médio, embaralhadas a cada nova partida.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-slate-900 mb-1">2. Sistema de Alternativas</h3>
+                            <p>Cada questão apresenta <strong>4 alternativas (A, B, C e D)</strong>, sendo apenas uma correta. Clique na opção desejada para registrar sua resposta.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-slate-900 mb-1">3. Pontuação e Feedback Imediato</h3>
+                            <p>Cada acerto vale <strong>10 pontos</strong> (totalizando até 500 pontos). Ao responder, o sistema destaca imediatamente a resposta certa em <span class="text-emerald-700 font-semibold">verde</span> (e eventual erro em <span class="text-rose-700 font-semibold">vermelho</span>) junto com uma breve explicação didática para ajudar na fixação do conteúdo.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-slate-900 mb-1">4. Conteúdos Abordados</h3>
+                            <p>Símbolos químicos, nomes dos elementos, números atômicos, identificação de famílias (Metais Alcalinos, Halogênios, Gases Nobres, etc.), períodos e estados físicos.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-3 justify-between">
+                        <button onclick="navigateTo('menu')" class="py-3 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors cursor-pointer">
+                            ← Voltar ao Menu
+                        </button>
+                        <button onclick="startGame()" class="py-3 px-6 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer">
+                            Começar a Jogar →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 5. TELA SOBRE O PROJETO                    -->
+            <!-- ========================================== -->
+            <section id="screen-about" class="hidden animate-fade-in">
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Sobre o Projeto</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Trabalho de Extensão Universitária</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        O <strong>Quiz do Elemento Perfeito</strong> foi desenvolvido como proposta de Trabalho de Extensão com o objetivo de unir conceitos de lógica de programação e desenvolvimento web ao ensino de Química, oferecendo aos estudantes do Ensino Médio uma ferramenta leve, gratuita e interativa para revisar a Tabela Periódica.
+                    </p>
+
+                    <!-- Ficha Técnica Acadêmica -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-slate-200/80 pb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Desenvolvedor / Aluno</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-900">Gabriel Henrique de Melo Alcarás</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-slate-200/80 pb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Curso e Período</span>
+                            <span class="text-sm sm:text-base font-semibold text-slate-800">Engenharia da Computação – 6º Período</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-slate-200/80 pb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Professora Orientadora</span>
+                            <span class="text-sm sm:text-base font-bold text-sky-700">Profª. Mara Zenevicz</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Público-Alvo</span>
+                            <span class="text-sm sm:text-base font-semibold text-slate-800">Estudantes do Ensino Médio</span>
+                        </div>
+                    </div>
+
+                    <!-- Declaração de Domínio Público na Seção Sobre -->
+                    <div class="mt-6 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-emerald-900 mb-1">Licença de Domínio Público (CC0 1.0 Universal)</h3>
+                                <p class="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+                                    Este jogo educacional é disponibilizado em <strong>Domínio Público</strong>. Professores, estudantes e instituições de ensino têm total liberdade para acessar, copiar, modificar, hospedar e redistribuir este material gratuitamente, sem restrições de direitos autorais.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex justify-between items-center">
+                        <button onclick="navigateTo('menu')" class="py-3 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                            ← Voltar ao Menu
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="text-center py-4 px-4 text-xs text-slate-400">
+        Quiz do Elemento Perfeito • Domínio Público (CC0) • Engenharia da Computação
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA DO JOGO E BANCO DE 50 PERGUNTAS     -->
+    <!-- ========================================== -->
+    <script>
+        // Banco completo com 50 perguntas variadas sobre a Tabela Periódica (nível Ensino Médio)
+        const ALL_QUESTIONS = [
+            // --- SÍMBOLOS QUÍMICOS (1 a 15) ---
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo químico do elemento Sódio?",
+                options: ["So", "Na", "Sd", "No"],
+                answer: 1,
+                explanation: "O símbolo Na vem do nome em latim 'Natrium'."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual elemento químico é representado pelo símbolo 'K'?",
+                options: ["Criptônio", "Cálcio", "Potássio", "Fósforo"],
+                answer: 2,
+                explanation: "K vem do latim 'Kalium', que significa Potássio."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo químico do Ouro?",
+                options: ["Ou", "Or", "Ag", "Au"],
+                answer: 3,
+                explanation: "Au vem do latim 'Aurum' (Ouro). Já Ag representa a Prata."
+            },
+            {
+                category: "Símbolos",
+                question: "O símbolo 'Fe' corresponde a qual elemento químico?",
+                options: ["Flúor", "Férmio", "Ferro", "Fósforo"],
+                answer: 2,
+                explanation: "Fe representa o Ferro (do latim 'Ferrum')."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo químico da Prata?",
+                options: ["Pr", "Pt", "Pa", "Ag"],
+                answer: 3,
+                explanation: "Ag vem do latim 'Argentum' (Prata). Pt é o símbolo da Platina."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual elemento tem o símbolo 'Hg' na Tabela Periódica?",
+                options: ["Hidrogênio", "Mercúrio", "Hélio", "Háfnio"],
+                answer: 1,
+                explanation: "Hg representa o Mercúrio (do latim 'Hydrargyrum', prata líquida)."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo do elemento Fósforo?",
+                options: ["F", "Fo", "P", "Ph"],
+                answer: 2,
+                explanation: "O Fósforo é representado pela letra P (do grego 'Phosphoros'). F é o Flúor."
+            },
+            {
+                category: "Símbolos",
+                question: "O símbolo 'Pb' identifica qual metal pesado?",
+                options: ["Platina", "Chumbo", "Paládio", "Polônio"],
+                answer: 1,
+                explanation: "Pb vem do latim 'Plumbum', que significa Chumbo."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo químico do Enxofre?",
+                options: ["En", "Ex", "S", "Sf"],
+                answer: 2,
+                explanation: "S vem do latim 'Sulphur', que significa Enxofre."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual elemento é representado pelo símbolo 'Cu'?",
+                options: ["Cúrio", "Cobre", "Cobalto", "Cromo"],
+                answer: 1,
+                explanation: "Cu vem do latim 'Cuprum', que significa Cobre."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo químico do Nitrogênio?",
+                options: ["Ni", "Nt", "N", "Ng"],
+                answer: 2,
+                explanation: "O Nitrogênio é representado apenas pela letra maiúscula N. Ni é o Níquel."
+            },
+            {
+                category: "Símbolos",
+                question: "O símbolo 'Sn' corresponde a qual elemento?",
+                options: ["Estanho", "Estrôncio", "Selênio", "Silício"],
+                answer: 0,
+                explanation: "Sn vem do latim 'Stannum' (Estanho)."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo do elemento Cálcio?",
+                options: ["C", "Cl", "Ca", "Cs"],
+                answer: 2,
+                explanation: "Ca representa o Cálcio. C é Carbono, Cl é Cloro e Cs é Césio."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual elemento possui o símbolo 'W', usado em filamentos de lâmpadas?",
+                options: ["Tungstênio", "Zircônio", "Titânio", "Vanádio"],
+                answer: 0,
+                explanation: "W vem do nome alternativo 'Wolfrâmio', usado para o Tungstênio."
+            },
+            {
+                category: "Símbolos",
+                question: "Qual é o símbolo químico do Magnésio?",
+                options: ["Mn", "Ma", "Mg", "Ms"],
+                answer: 2,
+                explanation: "Mg é o Magnésio, enquanto Mn representa o Manganês."
+            },
+
+            // --- NÚMERO ATÔMICO E ESTRUTURA (16 a 25) ---
+            {
+                category: "Número Atômico",
+                question: "Qual é o primeiro elemento da Tabela Periódica (Número Atômico 1)?",
+                options: ["Hélio", "Hidrogênio", "Lítio", "Oxigênio"],
+                answer: 1,
+                explanation: "O Hidrogênio (H) possui apenas 1 próton em seu núcleo (Z = 1)."
+            },
+            {
+                category: "Número Atômico",
+                question: "O que indica o Número Atômico (Z) de um elemento na Tabela Periódica?",
+                options: ["O número de nêutrons", "A massa atômica", "O número de prótons no núcleo", "O número de camadas eletrônicas"],
+                answer: 2,
+                explanation: "O número atômico (Z) corresponde exatamente à quantidade de prótons no núcleo do átomo."
+            },
+            {
+                category: "Número Atômico",
+                question: "Qual é o número atômico do Carbono (C), base da química orgânica?",
+                options: ["4", "6", "8", "12"],
+                answer: 1,
+                explanation: "O Carbono possui número atômico Z = 6 (6 prótons e 6 elétrons no estado fundamental)."
+            },
+            {
+                category: "Número Atômico",
+                question: "O Oxigênio (O) possui qual número atômico?",
+                options: ["6", "7", "8", "16"],
+                answer: 2,
+                explanation: "O Oxigênio tem número atômico Z = 8 e massa atômica aproximada de 16 u."
+            },
+            {
+                category: "Número Atômico",
+                question: "Qual gás nobre possui número atômico igual a 2?",
+                options: ["Neônio", "Argônio", "Hélio", "Radônio"],
+                answer: 2,
+                explanation: "O Hélio (He) tem número atômico Z = 2 e completa sua camada de valência com 2 elétrons."
+            },
+            {
+                category: "Organização",
+                question: "Como os elementos estão ordenados na Tabela Periódica atual?",
+                options: ["Em ordem alfabética", "Em ordem crescente de massa atômica", "Em ordem crescente de número atômico", "Por ordem de descoberta"],
+                answer: 2,
+                explanation: "Desde Henry Moseley, a Tabela Periódica organiza os elementos em ordem crescente de número atômico (Z)."
+            },
+            {
+                category: "Organização",
+                question: "Quantos períodos (linhas horizontais) possui a Tabela Periódica atual?",
+                options: ["5 períodos", "7 períodos", "8 períodos", "18 períodos"],
+                answer: 1,
+                explanation: "A Tabela Periódica possui 7 períodos horizontais, que indicam o número de camadas eletrônicas do átomo."
+            },
+            {
+                category: "Organização",
+                question: "Quantos grupos ou famílias (colunas verticais) existem na Tabela Periódica?",
+                options: ["7 grupos", "12 grupos", "16 grupos", "18 grupos"],
+                answer: 3,
+                explanation: "Existem 18 colunas verticais (grupos ou famílias) numeradas de 1 a 18 pela IUPAC."
+            },
+            {
+                category: "Organização",
+                question: "O que os elementos de uma mesma família (coluna) têm em comum?",
+                options: ["O mesmo número de prótons", "Propriedades químicas semelhantes", "A mesma massa atômica", "O mesmo estado físico"],
+                answer: 1,
+                explanation: "Elementos da mesma família têm o mesmo número de elétrons na camada de valência, conferindo propriedades químicas semelhantes."
+            },
+            {
+                category: "Organização",
+                question: "O número do período em que um elemento se encontra indica:",
+                options: ["Sua eletronegatividade", "O número de camadas eletrônicas", "Sua quantidade de prótons", "Se ele é metal ou ametal"],
+                answer: 1,
+                explanation: "O período (1 a 7) corresponde ao número de níveis ou camadas de energia ocupadas pelos elétrons."
+            },
+
+            // --- FAMÍLIAS E GRUPOS QUÍMICOS (26 a 38) ---
+            {
+                category: "Famílias",
+                question: "Como são chamados os elementos do Grupo 1 (exceto o Hidrogênio)?",
+                options: ["Metais Alcalinoterrosos", "Halogênios", "Metais Alcalinos", "Gases Nobres"],
+                answer: 2,
+                explanation: "Lítio, Sódio, Potássio, Rubídio, Césio e Frâncio formam a família dos Metais Alcalinos (Grupo 1)."
+            },
+            {
+                category: "Famílias",
+                question: "Qual família reúne elementos como Hélio, Neônio, Argônio e Criptônio?",
+                options: ["Calcogênios", "Gases Nobres", "Halogênios", "Metais de Transição"],
+                answer: 1,
+                explanation: "O Grupo 18 é composto pelos Gases Nobres, conhecidos por sua altíssima estabilidade química."
+            },
+            {
+                category: "Famílias",
+                question: "Flúor, Cloro, Bromo e Iodo pertencem a qual família?",
+                options: ["Halogênios (Grupo 17)", "Calcogênios (Grupo 16)", "Metais Alcalinos (Grupo 1)", "Família do Carbono (Grupo 14)"],
+                answer: 0,
+                explanation: "Os elementos do Grupo 17 são chamados de Halogênios ('formadores de sais')."
+            },
+            {
+                category: "Famílias",
+                question: "O Oxigênio e o Enxofre fazem parte de qual família da Tabela Periódica?",
+                options: ["Halogênios", "Família do Nitrogênio", "Calcogênios (Grupo 16)", "Metais Alcalinoterrosos"],
+                answer: 2,
+                explanation: "O Grupo 16 é conhecido como a família dos Calcogênios."
+            },
+            {
+                category: "Famílias",
+                question: "Cálcio (Ca) e Magnésio (Mg) pertencem a qual grupo?",
+                options: ["Metais Alcalinos (Grupo 1)", "Metais Alcalinoterrosos (Grupo 2)", "Gases Nobres (Grupo 18)", "Semimetais"],
+                answer: 1,
+                explanation: "O Grupo 2 reúne os Metais Alcalinoterrosos: Be, Mg, Ca, Sr, Ba e Ra."
+            },
+            {
+                category: "Famílias",
+                question: "Qual característica principal define os Gases Nobres?",
+                options: ["São altamente reativos com água", "Possuem camada de valência completa e baixa reatividade", "São todos metais sólidos", "Conduzem eletricidade melhor que o cobre"],
+                answer: 1,
+                explanation: "Por terem a camada de valência completa (8 elétrons, ou 2 no Hélio), raramente formam ligações químicas."
+            },
+            {
+                category: "Famílias",
+                question: "O Hidrogênio (H) está localizado acima do Grupo 1, mas ele é classificado como:",
+                options: ["Metal Alcalino", "Gás Nobre", "Elemento sem família definida (atípico)", "Metal de Transição"],
+                answer: 2,
+                explanation: "O Hidrogênio possui propriedades únicas e não pertence aos Metais Alcalinos, embora fique no topo da coluna 1."
+            },
+            {
+                category: "Famílias",
+                question: "Onde ficam localizados os Metais de Transição na Tabela Periódica?",
+                options: ["Na coluna 18", "No bloco central (Grupos 3 a 12)", "Apenas na primeira linha", "No canto superior direito"],
+                answer: 1,
+                explanation: "Os grupos 3 a 12 correspondem aos Metais de Transição externa (como Ferro, Cobre, Ouro e Prata)."
+            },
+            {
+                category: "Classificação",
+                question: "A maior parte dos elementos da Tabela Periódica é classificada como:",
+                options: ["Gases Nobres", "Ametais", "Metais", "Líquidos"],
+                answer: 2,
+                explanation: "Cerca de 80% dos elementos químicos conhecidos são metais, caracterizados por brilho e boa condutividade."
+            },
+            {
+                category: "Classificação",
+                question: "Qual das opções abaixo contém APENAS ametais (não metais)?",
+                options: ["Ferro, Cobre e Zinco", "Carbono, Nitrogênio e Oxigênio", "Sódio, Potássio e Cálcio", "Ouro, Prata e Platina"],
+                answer: 1,
+                explanation: "Carbono (C), Nitrogênio (N) e Oxigênio (O) são ametais situados no lado direito da tabela."
+            },
+            {
+                category: "Classificação",
+                question: "Qual propriedade é típica dos metais?",
+                options: ["Não conduzem corrente elétrica", "Quebram facilmente ao serem martelados", "São bons condutores de calor e eletricidade", "São todos gases à temperatura ambiente"],
+                answer: 2,
+                explanation: "Metais possuem elétrons livres que facilitam a condução térmica e elétrica, além de maleabilidade."
+            },
+            {
+                category: "Classificação",
+                question: "As duas séries posicionadas na parte inferior separada da Tabela Periódica são:",
+                options: ["Alcalinos e Alcalinoterrosos", "Lantanídeos e Actinídeos", "Halogênios e Calcogênios", "Gases Nobres e Ametais"],
+                answer: 1,
+                explanation: "Lantanídeos (período 6) e Actinídeos (período 7) formam os elementos de transição interna."
+            },
+            {
+                category: "Famílias",
+                question: "Qual metal alcalino reage violentamente com a água e é guardado imerso em querosene ou óleo mineral?",
+                options: ["Ouro", "Sódio", "Platina", "Cobre"],
+                answer: 1,
+                explanation: "O Sódio (Na) oxida rapidamente no ar e reage vigorosamente com a água liberando gás hidrogênio."
+            },
+
+            // --- ESTADOS FÍSICOS E PROPRIEDADES PERIÓDICAS (39 a 50) ---
+            {
+                category: "Estados Físicos",
+                question: "Qual é o único metal que se encontra no estado líquido à temperatura ambiente (25 °C)?",
+                options: ["Gálio", "Mercúrio", "Chumbo", "Estanho"],
+                answer: 1,
+                explanation: "O Mercúrio (Hg) tem ponto de fusão de -38,8 °C, sendo líquido em condições ambientes."
+            },
+            {
+                category: "Estados Físicos",
+                question: "Qual ametal se encontra no estado líquido à temperatura ambiente (25 °C)?",
+                options: ["Cloro", "Iodo", "Bromo", "Flúor"],
+                answer: 2,
+                explanation: "O Bromo (Br) e o Mercúrio (Hg) são os únicos dois elementos líquidos a 25 °C e 1 atm."
+            },
+            {
+                category: "Propriedades",
+                question: "Qual é o elemento mais eletronegativo de toda a Tabela Periódica?",
+                options: ["Oxigênio", "Cloro", "Flúor", "Frâncio"],
+                answer: 2,
+                explanation: "O Flúor (F) possui a maior eletronegatividade (3,98 na escala de Pauling), atraindo fortemente elétrons."
+            },
+            {
+                category: "Propriedades",
+                question: "Na Tabela Periódica, como a eletronegatividade geralmente aumenta?",
+                options: ["De cima para baixo e da direita para a esquerda", "De baixo para cima e da esquerda para a direita", "Apenas nos gases nobres", "De forma aleatória"],
+                answer: 1,
+                explanation: "A eletronegatividade cresce da esquerda para a direita nos períodos e de baixo para cima nas famílias (excluindo gases nobres)."
+            },
+            {
+                category: "Propriedades",
+                question: "O Raio Atômico (tamanho do átomo) aumenta na Tabela Periódica:",
+                options: ["De cima para baixo e da direita para a esquerda", "De baixo para cima e da esquerda para a direita", "Apenas nos halogênios", "Do centro para as bordas superiores"],
+                answer: 0,
+                explanation: "Quanto mais camadas eletrônicas (mais abaixo) e menor carga nuclear efetiva (mais à esquerda), maior o raio atômico."
+            },
+            {
+                category: "Cotidiano",
+                question: "Qual elemento químico é o principal componente usado na fabricação de chips e semicondutores?",
+                options: ["Enxofre", "Silício", "Potássio", "Hélio"],
+                answer: 1,
+                explanation: "O Silício (Si), do Grupo 14, é um semimetal fundamental na indústria eletrônica."
+            },
+            {
+                category: "Cotidiano",
+                question: "Qual elemento é essencial para o transporte de oxigênio no sangue humano (presente na hemoglobina)?",
+                options: ["Cálcio", "Ferro", "Sódio", "Zinco"],
+                answer: 1,
+                explanation: "O íon Ferro (Fe) no centro do grupo heme da hemoglobina se liga às moléculas de oxigênio."
+            },
+            {
+                category: "Cotidiano",
+                question: "Qual elemento químico é fundamental para a formação de ossos e dentes?",
+                options: ["Cálcio", "Mercúrio", "Argônio", "Chumbo"],
+                answer: 0,
+                explanation: "O Cálcio (Ca) é o mineral mais abundante no corpo humano, concentrado nos ossos e dentes."
+            },
+            {
+                category: "Cotidiano",
+                question: "Qual gás é utilizado para encher balões festivos e dirigíveis por ser mais leve que o ar e não inflamável?",
+                options: ["Hidrogênio", "Oxigênio", "Hélio", "Cloro"],
+                answer: 2,
+                explanation: "O Hélio (He) é muito leve e, por ser um gás nobre, é seguro e não pega fogo (ao contrário do Hidrogênio)."
+            },
+            {
+                category: "Cotidiano",
+                question: "O sal de cozinha comum é formado principalmente pela união de quais dois elementos?",
+                options: ["Potássio e Iodo", "Sódio e Cloro", "Cálcio e Carbono", "Magnésio e Enxofre"],
+                answer: 1,
+                explanation: "O cloreto de sódio (NaCl) é formado por Sódio (Na) e Cloro (Cl)."
+            },
+            {
+                category: "História",
+                question: "Qual cientista russo ficou famoso por organizar a primeira versão amplamente aceita da Tabela Periódica em 1869?",
+                options: ["Isaac Newton", "Dmitri Mendeleev", "Albert Einstein", "Antoine Lavoisier"],
+                answer: 1,
+                explanation: "Dmitri Mendeleev organizou os elementos conhecidos e chegou a prever propriedades de elementos ainda não descobertos."
+            },
+            {
+                category: "Propriedades",
+                question: "Qual é o elemento químico natural mais abundante no Universo?",
+                options: ["Oxigênio", "Carbono", "Ferro", "Hidrogênio"],
+                answer: 3,
+                explanation: "O Hidrogênio representa cerca de 75% de toda a massa bariônica do Universo, sendo o combustível das estrelas."
+            }
+        ];
+
+        // Variáveis de estado do jogo
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let answeredCurrent = false;
+
+        // Alterna entre as telas do site ('menu', 'game', 'result', 'rules', 'about')
+        function navigateTo(screenName) {
+            const screens = ['menu', 'game', 'result', 'rules', 'about'];
+            screens.forEach(name => {
+                const el = document.getElementById(`screen-${name}`);
+                if (el) {
+                    el.classList.add('hidden');
+                }
+            });
+
+            const target = document.getElementById(`screen-${screenName}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Mostra ou esconde o botão "Voltar ao Menu" no cabeçalho
+            const headerBtn = document.getElementById('btn-header-menu');
+            if (screenName === 'menu') {
+                headerBtn.classList.add('hidden');
+            } else {
+                headerBtn.classList.remove('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Embaralha um array usando o algoritmo Fisher-Yates
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Inicia uma nova partida com todas as 50 questões embaralhadas
+        function startGame() {
+            currentQuestions = shuffleArray(ALL_QUESTIONS);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            answeredCurrent = false;
+
+            document.getElementById('score-display').textContent = '0';
+            navigateTo('game');
+            renderQuestion();
+        }
+
+        // Renderiza a pergunta atual e suas 4 alternativas
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            // Atualiza contadores e barra de progresso
+            document.getElementById('question-counter').textContent = `Pergunta ${currentIndex + 1} de ${total}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            const progressPercent = ((currentIndex + 1) / total) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Esconde feedback e botão próximo
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = 'hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed animate-fade-in';
+
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.add('hidden');
+            btnNext.textContent = (currentIndex === total - 1) ? 'Ver Resultado Final →' : 'Próxima Pergunta →';
+
+            // Cria botões das 4 alternativas (A, B, C, D)
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.index = idx;
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/50 transition-all duration-150 flex items-center gap-3.5 group cursor-pointer';
+                btn.onclick = () => selectAnswer(idx);
+
+                btn.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-sky-600 group-hover:text-white text-slate-700 font-bold text-sm flex items-center justify-center flex-shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-medium text-slate-800 text-sm sm:text-base">${optionText}</span>
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        // Processa a escolha do jogador e exibe feedback imediato
+        function selectAnswer(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = currentQuestions[currentIndex];
+            const isCorrect = selectedIndex === q.answer;
+            const buttons = document.querySelectorAll('.option-btn');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-sky-500', 'hover:bg-sky-50/50', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const letterBadge = btn.querySelector('.option-letter');
+
+                if (idx === q.answer) {
+                    // Destaca a alternativa correta em verde
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    letterBadge.classList.remove('bg-slate-100', 'text-slate-700', 'group-hover:bg-sky-600');
+                    letterBadge.classList.add('bg-emerald-600', 'text-white');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // Destaca a alternativa errada escolhida em vermelho
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    letterBadge.classList.remove('bg-slate-100', 'text-slate-700', 'group-hover:bg-sky-600');
+                    letterBadge.classList.add('bg-rose-600', 'text-white');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Atualiza pontuação e exibe caixa explicativa
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                score += 10;
+                correctCount++;
+                document.getElementById('score-display').textContent = score;
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                feedbackTitle.textContent = '✓ Resposta Correta! (+10 pontos)';
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                feedbackTitle.textContent = `✕ Resposta Incorreta! A opção certa era: ${q.options[q.answer]}`;
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            // Exibe botão para avançar
+            document.getElementById('btn-next').classList.remove('hidden');
+        }
+
+        // Avança para a próxima pergunta ou finaliza o quiz
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Calcula e mostra a tela de resultados finais
+        function showResults() {
+            const total = currentQuestions.length;
+            const wrongCount = total - correctCount;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            document.getElementById('final-correct').textContent = `${correctCount}/${total}`;
+            document.getElementById('final-wrong').textContent = wrongCount;
+            document.getElementById('final-percent').textContent = `${percentage}%`;
+
+            const badge = document.getElementById('result-badge');
+            const msg = document.getElementById('result-message');
+
+            if (percentage >= 80) {
+                badge.textContent = '🏆';
+                msg.textContent = `Excelente desempenho! Você fez ${score} pontos e domina muito bem a Tabela Periódica.`;
+            } else if (percentage >= 50) {
+                badge.textContent = '🧪';
+                msg.textContent = `Bom trabalho! Você somou ${score} pontos. Continue praticando para gabaritar todas as 50 questões.`;
+            } else {
+                badge.textContent = '📚';
+                msg.textContent = `Você somou ${score} pontos. Use as explicações de cada questão para revisar e tente novamente!`;
+            }
+
+            navigateTo('result');
+        }
+    </script>
+</body>
+</html>
